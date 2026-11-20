@@ -1,5 +1,5 @@
 CREATE SCHEMA IF NOT EXISTS SatelliteTrack;
--- USE SatelliteTrack;
+USE SatelliteTrack;
 
 CREATE TABLE organizations(
     org_code VARCHAR(10),
@@ -9,7 +9,7 @@ CREATE TABLE organizations(
 );
 CREATE TABLE launch_sites (
     launch_site VARCHAR(10),
-    u_code VARCHAR(10) NOT NULL, --U code might not be needed since repeates in data
+    u_code VARCHAR(10) NOT NULL, 
     parent VARCHAR(10) NOT NULL,
     short_name VARCHAR(50) NOT NULL,
     full_name VARCHAR(100),

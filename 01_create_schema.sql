@@ -44,8 +44,6 @@ CREATE TABLE satellites (
         FOREIGN KEY (sat_owner) REFERENCES organizations (org_code),
     CONSTRAINT uq_norad_id
         UNIQUE (norad_id),
-    CONSTRAINT uq_launch_tag
-        UNIQUE (launch_tag),
     CONSTRAINT uq_sat_name
         UNIQUE (sat_name)
 );

@@ -33,7 +33,6 @@ ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS;
 
-
 -- Load Launches
 LOAD DATA LOCAL INFILE 'Data\launches.csv'
 INTO TABLE launches

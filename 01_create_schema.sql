@@ -20,13 +20,6 @@ CREATE TABLE launch_sites (
     CONSTRAINT fk_launch_sites_organizations
         FOREIGN KEY (parent) REFERENCES organizations (org_code)
 );
-CREATE TABLE orbit_data (
-    norad_id INT,
-    epoch_ts DECIMAL(14, 8),
-    TLE1 VARCHAR(69) NOT NULL,
-    TLE2 VARCHAR(69) NOT NULL,
-    PRIMARY KEY (norad_id, epoch_ts)
-);
 CREATE TABLE satellites (
     satcat_id VARCHAR(6),
     norad_id INT NOT NULL,
@@ -38,8 +31,6 @@ CREATE TABLE satellites (
     sat_owner VARCHAR(10),
     oporbit VARCHAR(10) NOT NULL,
     PRIMARY KEY (satcat_id),
-    CONSTRAINT fk_norad_id
-        FOREIGN KEY (norad_id) REFERENCES orbit_data (norad_id),
     CONSTRAINT fk_sat_owner
         FOREIGN KEY (sat_owner) REFERENCES organizations (org_code),
     CONSTRAINT uq_norad_id
@@ -47,7 +38,15 @@ CREATE TABLE satellites (
     CONSTRAINT uq_sat_name
         UNIQUE (sat_name)
 );
-
+CREATE TABLE orbit_data (
+    norad_id INT,
+    epoch_ts DECIMAL(14, 8),
+    TLE1 VARCHAR(69) NOT NULL,
+    TLE2 VARCHAR(69) NOT NULL,
+    PRIMARY KEY (norad_id, epoch_ts),
+    CONSTRAINT fk_orbit_norad_id
+        FOREIGN KEY (norad_id) REFERENCES satellites (norad_id)
+);
 CREATE TABLE launches (
     norad_id INT NOT NULL,
     launch_site VARCHAR(10),
@@ -66,5 +65,3 @@ CREATE TABLE launches (
 -- TODO STEP1 : Implement the Schema and Populate the Database
 -- TODO STEP2 : Write Queries to Demonstrate Database Functionality
 -- TODO STEP3 : Implement Automation Using Triggers, a Stored Procedure, and a Function
-
-

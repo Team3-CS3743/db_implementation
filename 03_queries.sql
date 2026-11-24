@@ -50,7 +50,39 @@ JOIN launches l
 WHERE l.launch_date > '2021-01-01'
 ORDER BY l.launch_date DESC;
 
---
+SELECT
+    o.short_name_state,
+    COUNT(s.norad_id) AS total_satellites
+FROM organizations o
+JOIN satellites s
+    ON o.org_code = s.sat_owner
+GROUP BY o.org_code, o.short_name_state
+HAVING COUNT(s.norad_id) >
+(
+    SELECT AVG(satellite_count)
+    FROM
+    (
+        SELECT COUNT(*) AS satellite_count
+        FROM satellites
+        GROUP BY sat_owner
+    ) AS organization_totals
+)
+ORDER BY total_satellites DESC;
+
+SELECT
+    CONCAT(s.sat_name, ' - ', s.sat_type)
+        AS satellite_description,
+    o.long_name_state AS organizations,
+    l.launch_date,
+    ls.full_name AS launch_facility
+FROM satellites s
+JOIN organizations o
+    ON s.sat_owner = o.org_code
+JOIN launches l
+    ON s.norad_id = l.norad_id
+JOIN launch_sites ls
+    ON l.launch_site = ls.launch_site
+ORDER BY s.sat_name;
 
 -- Query ideas
 -- Get all starlink satellites

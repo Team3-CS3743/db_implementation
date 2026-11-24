@@ -1,9 +1,9 @@
---Triggers
-  --TODO INSERT trigger
-  --TODO UPDATE trigger
-  --TODO DELETE trigger
+-- Triggers
+  -- TODO INSERT trigger
+  -- TODO UPDATE trigger
+  -- TODO DELETE trigger
 
---Procedure
-  --TODO stored Procedure
+-- Procedure
+  -- TODO stored Procedure
 
---Function
+-- Function

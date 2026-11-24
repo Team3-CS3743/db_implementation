@@ -11,7 +11,7 @@ ORDER BY s.sat_name;
 -- q2 Count satellites owned by each organization
 SELECT
 o.short_name_state,
-COUNT(norad_id) AS total_satellites
+Count(norad_id) AS total_satellites
 From organizations o
 Left Join satellites s
 On o.org_code = s.sat_owner
@@ -19,13 +19,13 @@ Group by  o.org_code, o.short_name_state
 ORDER BY total_satellites DESC;
 -- q3 finds the newest and oldest launch dates
 Select
-MIN(launch_dates) as newest_launch,
-MAX(launch_dates) as oldest_launch
+Min(launch_date) as newest_launch,
+Max(launch_date) as oldest_launch
 From launches;
 -- q4 
 SELECT
 s.sat_name,
-l.lauch_date,
+l.launch_date,
 ls.short_name,
 ls.location_name
 From satellites s

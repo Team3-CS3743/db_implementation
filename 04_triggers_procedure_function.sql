@@ -104,6 +104,10 @@ SELECT * FROM satellite_count_by_organization;
 -- Example of calling CalculateLaunchCount
 CALL CalculateLaunchCount('1960-01-01', '1965-01-01');
 
+-- This insert will fail based on T1 tle_check
+INSERT INTO orbit_data (norad_id, epoch_ts, TLE1, TLE2) VALUES
+    (5, 58010.0, '4 00005U 58001A   58010.50000000  .00001234  00000-0  12345-4 0  9990', '5 00005  53.0542 120.4512 0001452  85.1234 275.0123 15.06412345100000');
+
 -- This update will fail based on T2 check_sat_type_before_update
 UPDATE satellites
 SET sat_type = 'A  P'

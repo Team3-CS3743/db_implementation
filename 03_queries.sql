@@ -55,18 +55,20 @@ ORDER BY l.launch_date;
 SELECT DISTINCT sat_type
 FROM satellites
 ORDER BY sat_type;
--- Q6 find  on a particticarlor date
--- Find satellites launched after January 1, 2021.
 
+-- Q6 find  on a particticarlor date
+-- Find satellites launched after January 1, 1965.
 SELECT
  s.sat_name,
  l.launch_date
 FROM satellites s
 JOIN launches l
  ON s.norad_id = l.norad_id
-WHERE l.launch_date > '2021-01-01'
+WHERE l.launch_date > '1965-01-01'
 ORDER BY l.launch_date DESC;
 
+
+-- Q7 shows the total count of satellites that are owned by each organization, for organizations that own more than the average number of satellites.
 SELECT
     o.short_name_state,
     COUNT(s.norad_id) AS total_satellites
@@ -86,6 +88,7 @@ HAVING COUNT(s.norad_id) >
 )
 ORDER BY total_satellites DESC;
 
+-- Q8 show key information about satellites and launches
 SELECT
     CONCAT(s.sat_name, ' - ', s.sat_type)
         AS satellite_description,

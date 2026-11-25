@@ -50,7 +50,7 @@ CREATE TABLE orbit_data (
 CREATE TABLE launches (
     norad_id INT NOT NULL,
     launch_site VARCHAR(10),
-    launch_date VARCHAR(12),
+    launch_date DATE,
     PRIMARY KEY (norad_id, launch_site),
     CONSTRAINT fk_launches_norad_id
         FOREIGN KEY (norad_id) REFERENCES satellites (norad_id),

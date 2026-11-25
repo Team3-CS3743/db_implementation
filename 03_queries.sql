@@ -52,8 +52,8 @@ WHERE o.short_name_state LIKE 'SpaceX'
 ORDER BY l.launch_date;
 
 -- Q5 Select all satellite types
-SELECT 
-From satellites
+SELECT DISTINCT sat_type
+FROM satellites
 ORDER BY sat_type;
 -- Q6 find  on a particticarlor date
 -- Find satellites launched after January 1, 2021.

@@ -9,12 +9,12 @@
   IF LEFT(NEW.TLE1, 2) <> '1 ' OR LEFT(NEW.TLE2, 2) <> '2 ' THEN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'TLE lines must start with "1 " and "2 "';
-  END IF
+  END IF;
   
   IF CHAR_LENGTH(NEW.TLE1) <> 69 OR CHAR_LENGTH(NEW.TLE2) <> 69 THEN
     SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Each TLE should be exactly 69 characters long'
-  END IF 
+      SET MESSAGE_TEXT = 'Each TLE should be exactly 69 characters long';
+  END IF;
 
   END //
   DELIMITER ;
@@ -26,12 +26,20 @@
   DELIMITER //
   DELIMITER ;
 	-- maybe we calculate current lat and long
-  -- TODO DELETE trigger
 
-  DELIMITER //
-  
-
-  DELIMITER ;
+-- T2 This trigger ensures that sat_type conforms to specifications found here: https://planet4589.org/space/gcat/web/intro/type.html
+DROP TRIGGER IF EXISTS check_sat_type;
+DELIMITER //
+CREATE TRIGGER check_sat_type
+BEFORE UPDATE ON satellites
+FOR EACH ROW
+BEGIN
+	IF NEW.sat_type LIKE "___P%" AND LEFT(NEW.sat_type, 1) <> 'D' THEN
+		SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'P is not permitted to be the sub type unless D is the coarse type.';
+	END IF;
+END //
+DELIMITER ;
 
 -- This procedure returns the number of satellites launched between a date range.
 DELIMITER //
@@ -43,5 +51,3 @@ BEGIN
 	AND launch_date < end_date;
 END//
 DELIMITER ;
-
-CALL CalculateLaunchCount('1960-01-01', '1965-01-01');

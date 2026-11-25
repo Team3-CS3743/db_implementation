@@ -58,6 +58,13 @@ CREATE TABLE launches (
         FOREIGN KEY (launch_site) REFERENCES launch_sites (launch_site)
 );
 
+CREATE TABLE tle_delete_logs (
+	log_id INT AUTO_INCREMENT,
+    norad_id INT NOT NULL,
+    day_deleted DATE NOT NULL,
+    PRIMARY KEY(log_id)
+);
+
 
 
 

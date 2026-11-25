@@ -100,10 +100,3 @@ JOIN launches l
 JOIN launch_sites ls
     ON l.launch_site = ls.launch_site
 ORDER BY s.sat_name;
-
--- Query ideas
--- Get all starlink satellites
--- Get the ISS
--- Get all US satellites
-
--- 1Q name all the satalites

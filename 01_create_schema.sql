@@ -1,5 +1,5 @@
-CREATE SCHEMA IF NOT EXISTS SatelliteTrack;
-USE SatelliteTrack;
+CREATE SCHEMA IF NOT EXISTS satellitetrack;
+USE satellitetrack;
 
 CREATE TABLE organizations(
     org_code VARCHAR(10),

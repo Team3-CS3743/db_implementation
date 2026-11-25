@@ -1,6 +1,6 @@
 -- Data insertion
 -- Generated from the CSV files in Data/. Run 01_create_schema.sql first.
-USE SatelliteTrack;
+USE satellitetrack;
 
 -- organizations (48 rows)
 INSERT INTO organizations (org_code, short_name_state, long_name_state) VALUES

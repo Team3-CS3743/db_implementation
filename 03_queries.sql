@@ -51,24 +51,43 @@ From satellites s
 WHERE o.short_name_state LIKE 'SpaceX'
 ORDER BY l.launch_date;
 
--- Q5 Select all satellite types
-SELECT DISTINCT sat_type
+-- Q5 Categorize all satellites depending on their orbit and group each satellite depending on their orbit, giving the count for each category
+-- Program Application: Give the user a count of all satellites depending on where they sit in orbit. This allows the user to see the globe from a 3D perspective
+SELECT
+    CASE
+        WHEN oporbit LIKE 'LEO%' THEN 'Low Earth Orbit'
+        WHEN oporbit LIKE 'SSO%' THEN 'Sun Synchronous Orbit'
+        WHEN oporbit LIKE 'GEO%' THEN 'Geostationary Orbit'
+        WHEN oporbit LIKE 'MEO%' THEN 'Medium Earth Orbit'
+        ELSE 'Unknown'
+    END AS orbits,
+    COUNT('satcat_id') AS satellite_count
 FROM satellites
-ORDER BY sat_type;
+GROUP BY
+    CASE
+        WHEN oporbit LIKE 'LEO%' THEN 'Low Earth Orbit'
+        WHEN oporbit LIKE 'SSO%' THEN 'Sun Synchronous Orbit'
+        WHEN oporbit LIKE 'GEO%' THEN 'Geostationary Orbit'
+        WHEN oporbit LIKE 'MEO%' THEN 'Medium Earth Orbit'
+        ELSE 'Unknown'
+    END
+ORDER BY satellite_count DESC;
 
--- Q6 find  on a particticarlor date
--- Find satellites launched after January 1, 1965.
+
+-- Q6 Find A range of satellites given a particular date
+-- Program Application: The user will go through dates using a scroll UI and API calls will be made to satellites depending on the launch date to see if they should appear
+
+
 SELECT
  s.sat_name,
  l.launch_date
 FROM satellites s
 JOIN launches l
  ON s.norad_id = l.norad_id
-WHERE l.launch_date > '1965-01-01'
-ORDER BY l.launch_date DESC;
-
-
--- Q7 shows the total count of satellites that are owned by each organization, for organizations that own more than the average number of satellites.
+WHERE l.launch_date BETWEEN '1966 01 01' AND '1966 12 31'
+ORDER BY l.launch_date ASC;
+-- Q7 Find organizations that own more satellites than the average organization
+-- Program application: Allows developers to see the organizations with the highest organization averages, and lets us know which organization collects more data.
 SELECT
     o.short_name_state,
     COUNT(s.norad_id) AS total_satellites
@@ -87,8 +106,8 @@ HAVING COUNT(s.norad_id) >
     ) AS organization_totals
 )
 ORDER BY total_satellites DESC;
-
--- Q8 show key information about satellites and launches
+-- Q8 Display satellite information: descrition, organization, launch date, and launch facility
+-- Program Application: When a satellite is chosen or multiple satellites are chosen display all satellite info for that group or singular satellite
 SELECT
     CONCAT(s.sat_name, ' - ', s.sat_type)
         AS satellite_description,
@@ -103,3 +122,5 @@ JOIN launches l
 JOIN launch_sites ls
     ON l.launch_site = ls.launch_site
 ORDER BY s.sat_name;
+
+
